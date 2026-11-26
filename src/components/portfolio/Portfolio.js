@@ -17,10 +17,10 @@ const data = [
   },
   {
     id: 2,
-    image: IMG1,
-    title: "Task Manager",
-    github: "https://github.com/hieu-van-nguyen/task-manager",
-    demo: "https://task-manager-f3136.web.app/"
+    image: IMG2,
+    title: "Coding Platform",
+    github: "https://github.com/hieu-van-nguyen/coding-platform",
+    demo: "https://coding-platform-e2e52.web.app/"
   },
   {
     id: 3,
