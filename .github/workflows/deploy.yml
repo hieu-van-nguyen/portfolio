@@ -28,14 +28,10 @@ jobs:
 
       - run: npm ci
 
-      # CI=true (set by Actions) makes react-scripts run tests once, not in watch mode.
+      # CI=true (set by Actions) makes Vitest run once instead of watching.
       - run: npm test
 
-      # react-scripts treats ESLint warnings as errors when CI=true.
-      # Keep warnings non-fatal, matching the local `npm run deploy` build.
       - run: npm run build
-        env:
-          CI: false
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,80 +1,92 @@
-# Personal Portfolio Website
+# Hieu Van Nguyen — Portfolio
 
-A professional and responsive personal portfolio website built with React.
+A responsive, single-page portfolio site for Hieu Van Nguyen, a full-stack developer. It's built with React and Vite and deployed to GitHub Pages.
 
-## 🚀 Features
+**Live site:** https://hieu-van-nguyen.github.io/portfolio/
 
-- **About Section**: A brief introduction and personal background.
-- **Experience**: A detailed timeline of professional experience.
-- **Portfolio**: A showcase of projects with images and descriptions.
-- **Services**: A list of professional services offered.
-- **Contact Form**: An integrated contact form powered by EmailJS for direct communication.
-- **Testimonials**: A section to showcase client or peer feedback.
-- **Fully Responsive**: Optimized for various screen sizes from desktop to mobile.
+## Sections
 
-## 🛠️ Tech Stack
+| Section | What it shows |
+| --- | --- |
+| **Header** | Name and title, a **Download CV** button, a link to the contact form, and links to LinkedIn, GitHub and [dailycodingpractices.com](https://www.dailycodingpractices.com/) |
+| **Nav** | A floating icon bar for jumping between sections |
+| **About** | Short bio with years of experience, companies and projects |
+| **Experience** | Skills, grouped by area |
+| **Portfolio** | Project cards with a screenshot, a GitHub link and a live demo link |
+| **Contact** | A contact form that sends email through [EmailJS](https://www.emailjs.com/) |
+| **Footer** | Quick links to each section |
 
-- **Frontend**: React.js
-- **Styling**: CSS / Sass
-- **Animations & UI**: Swiper.js (for sliders/carousels)
-- **Icons**: React Icons
-- **Email Handling**: EmailJS
-- **Deployment**: GitHub Pages
+The layout adapts to desktop, tablet (≤ 1024px) and mobile (≤ 600px) widths.
 
-## 🏁 Getting Started
+## Tech stack
 
-### Prerequisites
+- [React 18](https://react.dev/)
+- [Vite](https://vite.dev/) for the dev server and production builds
+- Plain CSS, one stylesheet per component, with shared CSS variables in `src/index.css`
+- [React Icons](https://react-icons.github.io/react-icons/)
+- [EmailJS](https://www.emailjs.com/) for the contact form
+- [Vitest](https://vitest.dev/) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) for tests
+- GitHub Actions and GitHub Pages for deployment
 
-Make sure you have [Node.js](https://nodejs.org/) installed.
+## Getting started
 
-### Installation
+You need [Node.js](https://nodejs.org/) 20 or later.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/hieu-van-nguyen/portfolio.git
-   cd portfolio
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-### Development
-
-Run the app in development mode:
 ```bash
+git clone https://github.com/hieu-van-nguyen/portfolio.git
+cd portfolio
+npm install
 npm start
 ```
-The app will be available at [http://localhost:3000](http://localhost:3000).
 
-## 📦 Deployment
+The dev server opens at http://localhost:3000/portfolio/. The `/portfolio/` path matches where GitHub Pages serves the site.
 
-### Build for Production
+## Scripts
 
-To create an optimized production build:
-```bash
-npm run build
-```
+| Command | What it does |
+| --- | --- |
+| `npm start` | Start the Vite dev server with hot reload |
+| `npm run build` | Build the production site into `build/` |
+| `npm run preview` | Serve the production build locally |
+| `npm test` | Run tests with Vitest in watch mode (`npx vitest run` runs them once) |
+| `npm run test:coverage` | Run tests once and write a coverage report to `coverage/` |
+| `npm run deploy` | Build, then publish `build/` to the `gh-pages` branch (manual fallback) |
 
-### Deploy to GitHub Pages
+## Deployment
 
-Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which runs `npm ci`, `npm test` and `npm run build`, then publishes `build/` with `actions/deploy-pages`. If a test fails, nothing is deployed. You can also start a deploy by hand from the Actions tab ("Run workflow").
+Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The workflow runs `npm ci`, `npm test` and `npm run build`, then publishes `build/` to GitHub Pages. If a test fails, nothing is deployed. You can also start a deploy by hand from the Actions tab with **Run workflow**.
 
-The repository's **Settings → Pages → Source** must be set to **GitHub Actions**.
+For this to work, **Settings → Pages → Source** must be set to **GitHub Actions**.
 
-## 📂 Project Structure
+If you move the site to a different URL, change `base` in [`vite.config.js`](vite.config.js) and `homepage` in `package.json` to match.
+
+## Project structure
 
 ```text
-src/
-├── assets/          # Images, PDFs, and fonts
-├── components/      # Modular UI components (About, Portfolio, etc.)
-│   ├── about/
-│   ├── contact/
-│   ├── experience/
-│   ├── portfolio/
-│   ├── services/
-│   └── ...
-├── App.js           # Root component assembling all sections
-└── index.js         # Application entry point
+├── index.html             # HTML entry point: meta, Open Graph and favicon tags
+├── vite.config.js         # Vite and Vitest config (base path, build output, test setup)
+├── public/                # Copied as-is to the site root (favicon, manifest, og-image, robots.txt)
+└── src/
+    ├── index.jsx          # Mounts <App /> into #root
+    ├── App.jsx            # Puts the page sections together in order
+    ├── index.css          # Global styles and theme variables
+    ├── assets/            # Photos, project screenshots, CV PDF, fonts
+    ├── components/
+    │   ├── header/        # Header.jsx, CTA.jsx, HeaderSocials.jsx
+    │   ├── nav/
+    │   ├── about/
+    │   ├── experience/
+    │   ├── portfolio/
+    │   ├── contact/
+    │   └── footer/
+    └── __test__/          # App.test.jsx
 ```
+
+Each section lives in its own folder under `src/components/`, as a `ComponentName.jsx` file with a matching `componentname.css`. Any file that contains JSX must use the `.jsx` extension.
+
+## Updating content
+
+- **Projects:** edit the `data` array in [`src/components/portfolio/Portfolio.jsx`](src/components/portfolio/Portfolio.jsx). Put screenshots in `src/assets/`. Use 983×852 images so the cards stay the same height.
+- **CV:** replace `src/assets/cv.pdf`.
+- **Contact form:** the EmailJS service and template IDs are in [`src/components/contact/Contact.jsx`](src/components/contact/Contact.jsx).
+- **Link previews:** edit the `og:` meta tags in `index.html` and the image at `public/og-image.png`.

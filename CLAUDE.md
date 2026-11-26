@@ -4,19 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Common Commands
 
-- Develop: `npm start`
+- Develop: `npm start` (Vite dev server at http://localhost:3000/portfolio/)
 - Build: `npm run build`
-- Test: `npm test`
+- Test: `npm test` (Vitest, watch mode; `npx vitest run` runs once)
+- Preview production build: `npm run preview`
 - Deploy: `npm run deploy`
 
 ## Architecture and Structure
 
-This is a React application bootstrapped with Create React App.
+This is a React application built with Vite (migrated from Create React App). Config is in `vite.config.js`: `base` is `/portfolio/` for GitHub Pages and output goes to `build/`. Files containing JSX must use the `.jsx` extension.
 
 ### Project Structure
-- `src/App.js`: Main application component that assembles the various sections of the portfolio.
+- `index.html`: HTML entry point (at the project root, as Vite requires).
+- `src/App.jsx`: Main application component that assembles the various sections of the portfolio.
 - `src/components/`: Feature-based component organization. Each directory typically contains:
-  - `[ComponentName].js`: The React component logic.
+  - `[ComponentName].jsx`: The React component logic.
   - `[componentname].css`: Component-specific styling.
 - `src/assets/`: Contains static resources including images, custom fonts, and the CV PDF.
 - `public/`: Static assets available at the root of the site.
