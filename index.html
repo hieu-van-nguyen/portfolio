@@ -5,6 +5,18 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1f1f38" />
+    <!-- Set the theme before first paint so the page doesn't flash the wrong colors.
+         Uses the visitor's saved choice, else dark. Keep in sync with ThemeToggle.jsx. -->
+    <script>
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light") theme = "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.querySelector('meta[name="theme-color"]')
+          .setAttribute("content", theme === "light" ? "#f4f6fb" : "#1f1f38");
+      })();
+    </script>
     <meta
       name="description"
       content="Hieu Van Nguyen is a full-stack developer with 16+ years building web applications, services and cloud systems at Microsoft, eBay, Oracle, Apple, Amazon and Walmart Global Tech."
