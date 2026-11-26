@@ -1,0 +1,127 @@
+.blog__container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.blog__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    background: var(--color-bg-variant);
+    padding: 2rem;
+    border-radius: 2rem;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.blog__item:hover {
+    background: transparent;
+    border-color: var(--color-primary-variant);
+}
+
+.blog__item time {
+    font-size: 0.85rem;
+    color: var(--color-light);
+}
+
+.blog__item h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+}
+
+.blog__item h3 a {
+    color: var(--color-white);
+}
+
+/* Make the whole card clickable through the title link. */
+.blog__item h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.blog__item:hover h3 a {
+    color: var(--color-primary);
+}
+
+.blog__item h3 a:focus-visible {
+    outline: none;
+}
+
+.blog__item:has(a:focus-visible) {
+    border-color: var(--color-primary);
+}
+
+.blog__item p {
+    font-size: 0.9rem;
+    color: var(--color-light);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Loading placeholders */
+.blog__item--placeholder span {
+    display: block;
+    height: 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--color-primary-variant);
+    opacity: 0.5;
+    animation: blog-pulse 1.4s ease-in-out infinite;
+}
+
+.blog__item--placeholder span:nth-child(1) { width: 35%; }
+.blog__item--placeholder span:nth-child(2) { width: 80%; height: 1.3rem; }
+.blog__item--placeholder span:nth-child(3) { width: 95%; height: 3rem; }
+
+@keyframes blog-pulse {
+    50% { opacity: 0.2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blog__item--placeholder span { animation: none; }
+}
+
+.blog__error {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-light);
+}
+
+.blog__cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+.blog__cta .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media screen and (max-width: 1024px) {
+    .blog__container {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+    }
+
+    .blog__item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .blog__container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .blog__item {
+        padding: 1.6rem;
+    }
+}

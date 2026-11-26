@@ -13,6 +13,7 @@ A responsive, single-page portfolio site for Hieu Van Nguyen, a full-stack devel
 | **About** | Short bio with years of experience, companies and projects |
 | **Experience** | Skills, grouped by area |
 | **Portfolio** | Project cards with a screenshot, a GitHub link and a live demo link |
+| **Blog** | The 3 latest posts from [dailycodingpractices.com](https://www.dailycodingpractices.com/), loaded live from its WordPress API, with a link to the full blog |
 | **Contact** | A contact form that sends email through [EmailJS](https://www.emailjs.com/) |
 | **Footer** | Quick links to each section |
 
@@ -77,6 +78,7 @@ If you move the site to a different URL, change `base` in [`vite.config.js`](vit
     │   ├── about/
     │   ├── experience/
     │   ├── portfolio/
+    │   ├── blog/
     │   ├── contact/
     │   └── footer/
     └── __test__/          # App.test.jsx
@@ -87,6 +89,7 @@ Each section lives in its own folder under `src/components/`, as a `ComponentNam
 ## Updating content
 
 - **Projects:** edit the `data` array in [`src/components/portfolio/Portfolio.jsx`](src/components/portfolio/Portfolio.jsx). Put screenshots in `src/assets/`. Use 983×852 images so the cards stay the same height.
+- **Blog:** new posts on dailycodingpractices.com show up automatically. The number of posts shown is `POST_COUNT` in [`src/components/blog/Blog.jsx`](src/components/blog/Blog.jsx).
 - **CV:** replace `src/assets/cv.pdf`.
 - **Contact form:** the EmailJS service and template IDs are in [`src/components/contact/Contact.jsx`](src/components/contact/Contact.jsx).
 - **Link previews:** edit the `og:` meta tags in `index.html` and the image at `public/og-image.png`.
