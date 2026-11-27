@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* Poppins (300, 400, 500) is loaded in index.html; add a weight there before using it here. */
 
 * {
   margin: 0;
@@ -84,6 +84,39 @@ section > h2, section > h5 {
 section > h2 {
   color: var(--color-primary);
   margin-bottom: 3rem;
+}
+
+/* Scroll reveal (see src/hooks/useRevealOnScroll.js). The hook adds .reveal
+   only to sections below the fold and removes both classes when done. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal > .container > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-revealed > .container > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms ease, transform 500ms ease;
+  transition-delay: calc(150ms + var(--reveal-index, 0) * 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal > .container > * {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .text-light {

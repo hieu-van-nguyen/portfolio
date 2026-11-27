@@ -10,8 +10,11 @@ import Blog from "./components/blog/Blog";
 import Contact from "./components/contact/Contact";
 import Footer from "./components/footer/Footer";
 import ThemeToggle from "./components/theme/ThemeToggle";
+import useRevealOnScroll from "./hooks/useRevealOnScroll";
 
 function App() {
+  useRevealOnScroll();
+
   return (
     <div>
       <ThemeToggle />
