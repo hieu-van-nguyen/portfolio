@@ -67,12 +67,12 @@ If you move the site to a different URL, change `base` in [`vite.config.js`](vit
 ```text
 ├── index.html             # HTML entry point: meta, Open Graph and favicon tags
 ├── vite.config.js         # Vite and Vitest config (base path, build output, test setup)
-├── public/                # Copied as-is to the site root (favicon, manifest, og-image, robots.txt)
+├── public/                # Copied as-is to the site root (CV, favicon, manifest, og-image, robots.txt)
 └── src/
     ├── index.jsx          # Mounts <App /> into #root
     ├── App.jsx            # Puts the page sections together in order
     ├── index.css          # Global styles and theme variables
-    ├── assets/            # Photos, project screenshots, CV PDF, fonts
+    ├── assets/            # Photos, project screenshots, fonts
     ├── components/
     │   ├── header/        # Header.jsx, CTA.jsx, HeaderSocials.jsx
     │   ├── nav/
@@ -93,6 +93,6 @@ Each section lives in its own folder under `src/components/`, as a `ComponentNam
 - **Projects:** edit the `data` array in [`src/components/portfolio/Portfolio.jsx`](src/components/portfolio/Portfolio.jsx). Put screenshots in `src/assets/`. Use 983×852 images so the cards stay the same height.
 - **GitHub:** updates automatically from your public repos. Repo descriptions and website links set on GitHub show on the cards. To hide a repo, add it to `HIDDEN_REPOS` in [`src/components/github/GitHub.jsx`](src/components/github/GitHub.jsx).
 - **Blog:** new posts on dailycodingpractices.com show up automatically. The number of posts shown is `POST_COUNT` in [`src/components/blog/Blog.jsx`](src/components/blog/Blog.jsx).
-- **CV:** replace `src/assets/cv.pdf`.
+- **CV:** replace `public/cv.pdf`, keeping the file name. It's always at https://hieu-van-nguyen.github.io/portfolio/cv.pdf, so that link is safe to share.
 - **Contact form:** the EmailJS service and template IDs are in [`src/components/contact/Contact.jsx`](src/components/contact/Contact.jsx).
 - **Link previews:** edit the `og:` meta tags in `index.html` and the image at `public/og-image.png`.
